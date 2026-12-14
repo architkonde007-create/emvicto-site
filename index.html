@@ -425,13 +425,15 @@
   gx.putImageData(im, 0, 0);
   document.getElementById("grain").style.backgroundImage = `url(${g.toDataURL()})`;
 
-  /* ---- Scroll-driven droplet: it falls, splashes on an invisible floor, and the splash becomes the wordmark ---- */
+  /* ---- Scroll-driven droplet: it falls, splashes once on an invisible floor, and the splash becomes the wordmark ---- */
   const hero = document.getElementById("top"), wm = document.getElementById("wordmark"),
         wmLogo = wm.querySelector(".logo"), brandEl = document.querySelector(".brand");
   const cv = document.getElementById("drop"), cx = cv.getContext("2d");
-  const N = 4600, TS = 3.2, G_K = 8, P_LAST = .34, CONV = .2, ROT_FIX = .6, TILT_FIX = -.18;
+  const N = 4600, P_LAST = .34, STRETCH = .16, OMEGA = 2.4, ROT_FIX = .6, TILT_FIX = -.18, NW = 70;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const strF = p => STRETCH * sstep(0, .2, p);
+  const rotAt = p => ROT_FIX + OMEGA * p;
   const pts = [];
   for (let i = 0; i < N; i++) {
     // teardrop surface: tip at top, round base
@@ -440,10 +442,12 @@
     pts.push({ x: r * Math.cos(v), y: -Math.cos(u), z: r * Math.sin(v), s: Math.random() });
   }
   const F32 = n => new Float32Array(n);
-  const cSX = F32(N), cSY = F32(N), launchP = F32(N), vx = F32(N), vy0 = F32(N), pad = F32(N),
-        conv0 = F32(N), TX = F32(N), TY = F32(N), rnd = F32(N), rnd2 = F32(N);
+  const cPers = F32(N), cYrel = F32(N), launchP = F32(N), LX = F32(N), bx = F32(N), bh = F32(N), dur = F32(N),
+        TX = F32(N), TY = F32(N), rnd = F32(N), rnd2 = F32(N);
   for (let i = 0; i < N; i++) { rnd[i] = Math.random(); rnd2[i] = Math.random(); }
-  let W = 0, H = 0, dpr = 1, size = 0, cxp = 0, cyp = 0, floorY = 0, A = 1, G = 1,
+  const wX = F32(NW), wY = F32(NW), wL = F32(NW), wM = F32(NW);
+  for (let j = 0; j < NW; j++) { wX[j] = Math.random(); wY[j] = Math.random() * 2; wL[j] = 30 + Math.random() * 90; wM[j] = 5 + Math.random() * 5; }
+  let W = 0, H = 0, dpr = 1, size = 0, cxp = 0, cyp = 0, floorY = 0, A = 1,
       mxS = 0, myS = 0, mxT = 0, myT = 0, visible = true, pS = 0, lastT = 0, logoImg = null;
 
   // The wordmark's own pixels become the splash's destination.
@@ -476,7 +480,7 @@
     }
     // pair left-to-right so each side of the splash builds the matching side of the wordmark
     const idx = [...Array(N).keys()];
-    const po = idx.slice().sort((a, b) => (cSX[a] + (rnd[a] - .5) * size * .18) - (cSX[b] + (rnd[b] - .5) * size * .18));
+    const po = idx.slice().sort((a, b) => (LX[a] + (rnd[a] - .5) * size * .18) - (LX[b] + (rnd[b] - .5) * size * .18));
     const to = idx.slice().sort((a, b) => tX[a] - tX[b]);
     for (let k = 0; k < N; k++) { TX[po[k]] = tX[to[k]]; TY[po[k]] = tY[to[k]]; }
   }
@@ -484,26 +488,29 @@
   function resize() {
     const b = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
     W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    size = Math.min(W * .45, H * .36); cxp = W / 2; cyp = H * .38; floorY = H * .9; G = H * G_K;
-    // rigid projection of the droplet: this fixes when each point reaches the floor
+    size = Math.min(W * .45, H * .36); cxp = W / 2; cyp = H * .38; floorY = H * .9;
+    // rigid projection of the droplet while it falls
     const cr = Math.cos(ROT_FIX), sr = Math.sin(ROT_FIX), ct = Math.cos(TILT_FIX), st = Math.sin(TILT_FIX);
-    let maxD = 1;
+    let minY = 0;
     for (let i = 0; i < N; i++) {
       const q = pts[i]; const x = q.x * cr - q.z * sr; let z = q.x * sr + q.z * cr, y = q.y;
       const y2 = y * ct - z * st; z = y * st + z * ct; y = y2;
-      const persp = 2.6 / (2.6 + z);
-      cSX[i] = cxp + x * size * persp; cSY[i] = cyp + y * size * persp;
-      maxD = Math.max(maxD, floorY - cSY[i]);
+      cPers[i] = 2.6 / (2.6 + z); cYrel[i] = y * size * cPers[i];
+      minY = Math.min(minY, cYrel[i]);
     }
-    A = maxD / (P_LAST * P_LAST);
+    A = (floorY - (cyp + minY * (1 + STRETCH))) / (P_LAST * P_LAST);
     for (let i = 0; i < N; i++) {
-      launchP[i] = Math.sqrt(Math.max(0, floorY - cSY[i]) / A);
-      const dx = (cSX[i] - cxp) / (size * .7);
-      vx[i] = dx * size * 1.3 * (.45 + rnd[i]) + (rnd2[i] - .5) * size * .5;
-      const h = H * (.10 + .34 * rnd2[i] * (.4 + .6 * (1 - Math.min(1, Math.abs(dx)))));
-      vy0[i] = Math.sqrt(2 * G * h);
-      pad[i] = rnd[i] * 12;
-      conv0[i] = launchP[i] + .05 + .07 * rnd2[i];
+      // the moment this point reaches the floor (solved so scrubbing is exact in both directions)
+      const g = p => cyp + cYrel[i] * (1 + strF(p)) + A * p * p - floorY;
+      let lo = 0, hi = 1;
+      if (g(0) >= 0) hi = 0; else for (let n = 0; n < 28; n++) { const m = (lo + hi) / 2; if (g(m) >= 0) hi = m; else lo = m; }
+      launchP[i] = hi;
+      const q = pts[i], rr = rotAt(hi);
+      LX[i] = cxp + (q.x * Math.cos(rr) - q.z * Math.sin(rr)) * size * cPers[i];
+      const dx = (LX[i] - cxp) / (size * .7);
+      bx[i] = dx * size * .9 * (.4 + rnd[i]) + (rnd2[i] - .5) * size * .4;
+      bh[i] = H * (.08 + .22 * rnd2[i] * (.4 + .6 * (1 - Math.min(1, Math.abs(dx)))));
+      dur[i] = .22 + .08 * rnd[i];
     }
     buildTargets();
   }
@@ -523,42 +530,52 @@
     cx.clearRect(0, 0, W, H);
     if (fade >= 1) return;
     mxS += (mxT - mxS) * .04; myS += (myT - myS) * .04;
-    const k = sstep(0, .03, p), keep = 1 - fade;
-    const rot = (t * .00012 + mxS * .8) * (1 - k) + ROT_FIX * k, tilt = (-.18 + myS * .3) * (1 - k) + TILT_FIX * k;
+    const k = sstep(0, .03, p), life = sstep(0, .04, p), keep = 1 - fade;
+
+    // a few faint air lines rush upward while it falls: speed without smearing the droplet itself
+    const wA = .09 * sstep(.03, .12, p) * (1 - sstep(.3, .4, p)) * keep;
+    if (wA > .004) {
+      cx.fillStyle = `rgba(199,204,210,${wA})`;
+      for (let j = 0; j < NW; j++) { const L = wL[j]; cx.fillRect(wX[j] * W, H - ((wY[j] * H + p * H * wM[j]) % (H + L)), 1, L); }
+    }
+
+    const rot = (t * .00012 + mxS * .8) * (1 - k) + (rotAt(p) + .12 * Math.sin(t * .0007)) * k;
+    const tilt = (-.18 + myS * .3) * (1 - k) + TILT_FIX * k;
     const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
     const breathe = 1 + Math.sin(t * .0008) * .012 * (1 - k);
-    const F = A * p * p, vF = 2 * A * p;
+    const sq = 1 + .02 * Math.sin(t * .006) * life;            // gentle wobble, like surface tension
+    const str = strF(p), F = A * p * p;
     const scan = ((t * .00009) % 1.4) * 2.4 - 1.2;
     for (let i = 0; i < N; i++) {
       if (p < launchP[i]) {
-        // still part of the falling droplet
+        // still part of the falling droplet: crisp points, same look as the hover state
         const q = pts[i];
-        const x = q.x * cr - q.z * sr; let z = q.x * sr + q.z * cr, y = q.y;
-        const y2 = y * ct - z * st; z = y * st + z * ct; y = y2;
-        const persp = 2.6 / (2.6 + z);
-        const px = cxp + x * size * persp * breathe, py = cyp + y * size * persp * breathe + F;
-        const depth = 1 - (z + .7) / 1.4;
-        const near = Math.max(0, 1 - Math.abs(q.y - scan) * 9) * (1 - k);
-        const a = (Math.max(.08, .18 + depth * .5) + near * .55) * .8 * keep;
-        const rad = (.55 + depth * .6 + near * .4) * persp;
-        cx.fillStyle = near > .05 ? `rgba(169,196,216,${Math.min(1, a)})` : `rgba(199,204,210,${a})`;
-        const streak = Math.min(vF * .011 * (.25 + q.s * .75), 150);
-        if (streak > 1) cx.fillRect(px - rad / 2, py - streak, rad, rad + streak);
-        else cx.fillRect(px - rad / 2, py - rad / 2, rad, rad);
+        const x = q.x * cr - q.z * sr; const zl = q.x * sr + q.z * cr, y = q.y;
+        const y2 = y * ct - zl * st, zt = y * st + zl * ct;
+        const persp = 2.6 / (2.6 + zt);
+        const pxH = cxp + x * size * persp * breathe, pyH = cyp + y2 * size * persp * breathe;
+        const ripple = Math.sin(q.y * 7 - t * .008) * size * .004 * life;
+        const pxF = cxp + x * size * cPers[i] * sq, pyF = cyp + cYrel[i] * (1 + str) / sq + F + ripple;
+        const px = pxH + (pxF - pxH) * k, py = pyH + (pyF - pyH) * k;
+        const depth = 1 - (zt + .7) / 1.4;
+        const near = Math.max(0, 1 - Math.abs(q.y - scan) * 9);
+        // water-like gloss: a fixed highlight (upper left) and a faint bright rim
+        const nl = Math.sqrt(x * x + (y * .45) * (y * .45) + zl * zl) || 1;
+        const dd = Math.max(0, -(x * .5 + y * .45 * .6 + zl * .6) / nl), d2 = dd * dd, d4 = d2 * d2, spec = d4 * d4 * life;
+        const rim = Math.pow(1 - Math.abs(zl) / nl, 3) * .2 * life;
+        const a = (Math.max(.08, .18 + depth * .5) + near * .55 + spec * .8 + rim) * .8 * keep;
+        const rad = (.55 + depth * .6 + near * .4) * persp + spec * 1.3;
+        cx.fillStyle = spec > .2 ? `rgba(240,246,252,${Math.min(1, a)})` : near > .05 ? `rgba(169,196,216,${Math.min(1, a)})` : `rgba(199,204,210,${a})`;
+        cx.fillRect(px - rad / 2, py - rad / 2, rad, rad);
       } else {
-        // splashed: ballistic arc off the floor, then drawn into its place in the wordmark
-        const s = (p - launchP[i]) * TS;
-        const bx = cSX[i] + vx[i] * s;
-        let by = floorY - vy0[i] * s + .5 * G * s * s;
-        const lim = floorY + pad[i], air = by < lim;
-        if (!air) by = lim;
-        let e = (p - conv0[i]) / CONV; e = e <= 0 ? 0 : e >= 1 ? 1 : e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
-        const px = bx + (TX[i] - bx) * e, py = by + (TY[i] - by) * e;
-        const a = (.5 + .4 * rnd[i]) * keep, rad = .9 + rnd[i] * .8;
-        cx.fillStyle = `rgba(214,219,225,${a})`;
-        const len = air && e < .95 ? Math.min(Math.abs(-vy0[i] + G * s) * .012 * (1 - e), 22) : 0;
-        if (len > 1.5) cx.fillRect(px - rad / 2, py - rad / 2, rad, rad + len);
-        else cx.fillRect(px - rad / 2, py - rad / 2, rad, rad);
+        // splashed: one arc, from the floor straight into its place in the wordmark
+        const s = Math.min(1, (p - launchP[i]) / dur[i]);
+        const e = 1 - Math.pow(1 - s, 2.6), bump = Math.sin(Math.PI * s);
+        const px = LX[i] + (TX[i] - LX[i]) * e + bx[i] * bump;
+        const py = floorY + (TY[i] - floorY) * e - bh[i] * bump;
+        const bead = rnd2[i] > .93, rad = bead ? 2.2 : .9 + rnd[i] * .7;
+        cx.fillStyle = `rgba(${bead ? "240,246,252" : "214,219,225"},${(.55 + .4 * rnd[i]) * keep})`;
+        cx.fillRect(px - rad / 2, py - rad / 2, rad, rad);
       }
     }
   }
