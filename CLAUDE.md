@@ -15,6 +15,8 @@ A single-page "coming soon" teaser for EMVICTO, a wearable for endurance athlete
 - Naming: EMVICTO is the company; LIMITLESS is the product.
 - Science claims: only use figures verified against the original paper, and cite them in the `.refs` list. The Instagram plan's "500 mL/h vs >2 L/h" line is NOT yet verified, so don't use it. Note: reference #24 in the Desktop evidence review is mis-attributed (the paper is Lara et al. 2016, not Martínez-Cabrera).
 - Don't state where the device is worn; placement is undecided. No PCB photos on the site.
+- Never write "Built in Pune" (or any location line) anywhere on the site unless Archit explicitly asks for it.
+- Design trials go in separate noindex pages (`preview.html`, `preview-2.html`, …); never change `index.html` design until Archit says which version he likes.
 
 ## Tasks to go live
 1. **Waitlist form:** `FORM_ENDPOINT` in `index.html` is a placeholder (`https://formspree.io/f/YOUR_FORM_ID`). Replace it with the owner's real Formspree form endpoint, or set up an alternative the owner approves. Test that a submission arrives.
