@@ -108,34 +108,26 @@
   .status-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 10px var(--signal); animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; box-shadow: 0 0 2px var(--signal); } }
 
-  /* ---------- STORY: the three statements, each over its own photo, pinned while you scroll ---------- */
-  .story { position: relative; }
-  .story-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .story-bg { position: absolute; top: 0; right: 0; bottom: 0; width: 60%; overflow: hidden; opacity: 0; transition: opacity 1.4s var(--ease);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
-  .story-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%;
-    filter: grayscale(1) contrast(1.2) brightness(.74); transform: scale(1.1); transition: transform 7s cubic-bezier(.2,.6,.2,1); }
-  .story-bg.on { opacity: 1; }
-  .story-bg.on img { transform: scale(1); }
-  .story-bg::after { content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(6,7,8,.5) 0%, rgba(6,7,8,0) 25%, rgba(6,7,8,0) 75%, var(--void) 100%); }
-  .story-steps { position: relative; margin-top: -100svh; }
-  .stmt { min-height: 100svh; display: flex; align-items: center; padding-inline: var(--gutter); }
+  /* ---------- STATEMENTS ---------- */
+  .statements { padding-block: clamp(120px, 18vw, 260px); display: grid; gap: clamp(72px, 12vw, 160px); }
+  .stmt { display: grid; justify-items: center; text-align: center; }
   .stmt p {
-    margin: 0; font-weight: 600; letter-spacing: -.04em; line-height: .96;
-    font-size: clamp(42px, 7.6vw, 132px); max-width: 10ch; text-wrap: balance; position: relative; z-index: 1;
-    color: var(--mute); transition: color 1.2s var(--ease);
+    margin: 0 auto; font-weight: 300;
+    font-size: clamp(28px, 4.4vw, 64px); line-height: 1.08; letter-spacing: -.02em;
+    color: var(--mute); max-width: 30ch; text-wrap: balance;
+    transition: color 1.2s var(--ease);
   }
   .stmt.lit p { color: var(--white); }
 
   /* ---------- POSTER: the headline runs across a tall photo ---------- */
   .poster { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; isolation: isolate; margin-top: clamp(40px, 6vw, 100px); }
   .poster-img { position: absolute; top: 0; bottom: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); z-index: -2;
-    filter: grayscale(1) contrast(1.2) brightness(.7);
-    -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 48%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 48%, #000 55%, transparent 100%); }
+    filter: grayscale(1) contrast(1.15) brightness(1.05);
+    -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 60%, transparent 100%); }
   .poster::after { content: ""; position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(90deg, var(--void) 0%, rgba(6,7,8,0) 28%, rgba(6,7,8,0) 72%, var(--void) 100%),
                 linear-gradient(180deg, var(--void) 0%, rgba(6,7,8,0) 18%, rgba(6,7,8,.15) 70%, var(--void) 100%); }
+  @media (min-width: 761px) { .poster { place-items: end center; padding-bottom: 9svh; } }
   .poster-copy { display: grid; justify-items: center; gap: clamp(18px, 2.5vw, 32px); text-align: center; padding-inline: var(--gutter); }
   .bold { margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: -.045em; line-height: .84;
     font-size: clamp(48px, 11vw, 196px); color: var(--white); }
@@ -243,11 +235,8 @@
 
   @media (max-width: 760px) {
     .readout, .access, .about { grid-template-columns: 1fr; }
-    .story-bg { width: 100%; -webkit-mask-image: none; mask-image: none; }
     .readout-bg { object-position: 56% 50%; }
-    .story-bg::after { background: linear-gradient(180deg, rgba(6,7,8,.55) 0%, rgba(6,7,8,.35) 40%, rgba(6,7,8,.75) 100%); }
-    .stmt { align-items: flex-end; padding-bottom: 16svh; }
-    .poster-img { left: 0; width: 100%; transform: none; object-fit: cover; object-position: 70% 50%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+    .poster-img { left: 0; width: 100%; transform: none; object-fit: cover; object-position: 54% 50%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
     .poster::after { background: linear-gradient(180deg, var(--void) 0%, rgba(6,7,8,.2) 25%, rgba(6,7,8,.35) 65%, var(--void) 100%); }
     .facts { grid-template-columns: 1fr; }
     .about .row { grid-template-columns: 1fr; gap: 6px; }
@@ -280,17 +269,10 @@
 <noscript><style>.hero{height:100svh!important}.wordmark,.brand{opacity:1!important}</style></noscript>
 
 <main>
-  <section class="story" aria-label="Statements">
-    <div class="story-stage" aria-hidden="true">
-      <div class="story-bg on"><img src="photos/athlete-run-1.jpg" width="799" height="1050" alt=""></div>
-      <div class="story-bg"><img src="photos/athlete-bike.jpg" width="799" height="1050" alt=""></div>
-      <div class="story-bg"><img src="photos/athlete-transition.jpg" width="799" height="1050" alt=""></div>
-    </div>
-    <div class="story-steps">
-      <div class="stmt"><p>Every athlete sweats.</p></div>
-      <div class="stmt"><p>Almost none of them know what they're losing.</p></div>
-      <div class="stmt"><p>Soon, you will.</p></div>
-    </div>
+  <section class="statements wrap" aria-label="Statements">
+    <div class="stmt"><p>Every athlete sweats.</p></div>
+    <div class="stmt"><p>Almost none of them know what they're losing.</p></div>
+    <div class="stmt"><p>Soon, you will.</p></div>
   </section>
 
   <section class="about wrap" id="about" aria-label="What LIMITLESS is">
@@ -327,7 +309,7 @@
   </section>
 
   <section class="poster" aria-label="The athlete">
-    <img class="poster-img" src="photos/athlete-run-2.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete running at Ironman 70.3 Goa, another athlete behind">
+    <img class="poster-img" src="photos/athlete-run-1.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete running at Ironman 70.3 Goa, hand on his head">
     <div class="poster-copy">
       <h2 class="bold">Same race.<br>Different<br>sweat rate.</h2>
       <span class="mono">EMVICTO athlete &middot; Ironman 70.3 Goa</span>
@@ -583,13 +565,11 @@
   requestAnimationFrame(frame);
 
   /* ---- Scroll: statements brighten, COMING SOON widens ---- */
-  const stmts = [...document.querySelectorAll(".stmt")], storyBgs = [...document.querySelectorAll(".story-bg")];
+  const stmts = [...document.querySelectorAll(".stmt")];
   const soon = document.getElementById("soon"), soonH = soon.querySelector("h2");
   function onScroll() {
     const mid = innerHeight * .6;
-    for (const s of stmts) { const r = s.getBoundingClientRect(); s.classList.toggle("lit", r.top < mid && r.bottom > innerHeight * .3); }
-    let act = 0; stmts.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) act = i; });
-    storyBgs.forEach((b, i) => b.classList.toggle("on", i === act));
+    for (const s of stmts) s.classList.toggle("lit", s.getBoundingClientRect().top < mid);
     if (!reduce) {
       const r = soon.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, 1 - (r.top + r.height / 2) / innerHeight));
