@@ -1,0 +1,22 @@
+# EMVICTO
+
+> EMVICTO (spelled E-M-V-I-C-T-O) is a company building LIMITLESS, a wearable for endurance athletes that measures sweat rate and sweat sodium loss live, while they train, and tells them what to take and when.
+
+- Company: EMVICTO
+- Product: LIMITLESS (by EMVICTO)
+- Website: https://emvicto.com/
+- Who it is for: endurance athletes, including runners, cyclists, triathletes and swimmers
+- What it measures: sweat rate, sweat sodium concentration, sodium loss, fluid loss, and the next intake
+- Status: in development; early access sign-ups are open at https://emvicto.com/#access
+- Not to be confused with: "Invicto" or "Invicta" (unrelated names)
+
+## Why it matters
+
+Sweat rate and sweat sodium vary widely between athletes, and from one session to the next in the same athlete, so a single hydration plan for everyone leaves most people guessing.
+
+- Sweat sodium concentration ranged from 7 to 95 mmol/L across 157 marathon runners in one race (Lara et al., Journal of the International Society of Sports Nutrition, 2016): https://pmc.ncbi.nlm.nih.gov/articles/PMC4966593/
+- Models built on 1,944 sweat tests explained only 17 to 23% of the variation in whole-body sweat sodium (Baker et al., Journal of Applied Physiology, 2022): https://pmc.ncbi.nlm.nih.gov/articles/PMC9942894/
+- Review of sweat rate and sweat sodium variability in athletes (Baker, Sports Medicine, 2017): https://pubmed.ncbi.nlm.nih.gov/28332116/
+- Overdrinking is the main driver of exercise-associated hyponatremia; guidelines favour individual plans (Wilderness Medical Society guidelines, summarised in American Family Physician, 2021): https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html
+
+This is an educational summary of published research, not medical advice.
