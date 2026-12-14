@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&family=Geist+Mono:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@300;400&display=swap">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; }
@@ -67,15 +67,12 @@
   .wrap { padding-inline: var(--gutter); }
 
   /* ---------- HERO ---------- */
-  .hero {
-    position: relative;
-    min-height: min(92svh, 1000px);
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding-inline: var(--gutter);
-    padding-block: 24px 32px;
-    overflow: hidden;
-    isolation: isolate;
+  /* A tall scroll runway; the stage inside it stays pinned while the droplet falls, splashes, and becomes the wordmark. */
+  .hero { position: relative; height: var(--runway, 540svh); }
+  .stage {
+    position: sticky; top: 0; height: 100svh;
+    padding: 24px var(--gutter) 32px;
+    overflow: hidden; isolation: isolate;
   }
   .hero-photo {
     position: absolute; inset: 0; z-index: -3;
@@ -87,8 +84,8 @@
   .vignette { position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(100% 70% at 50% 45%, transparent 40%, var(--void) 100%); }
 
-  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .brand { font-family: var(--f-sans); font-weight: 400; font-size: 13px; letter-spacing: .5em; color: var(--white); text-transform: uppercase; }
+  .topbar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { opacity: 0; font-family: var(--f-sans); font-weight: 400; font-size: 13px; letter-spacing: .5em; color: var(--white); text-transform: uppercase; }
   .logo {
     display: inline-block; vertical-align: middle;
     aspect-ratio: 1400 / 117; height: 1em;
@@ -101,16 +98,12 @@
   .toplink { color: var(--dim); text-decoration: none; transition: color .4s var(--ease); }
   .toplink:hover { color: var(--white); }
 
-  .hero-mid { display: grid; place-items: center; }
-  .hero-foot {
-    display: grid; place-items: center;
-    margin-top: 170px;
-  }
   .wordmark {
-    margin: 0; line-height: 0;
-    color: var(--white);
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    margin: 0; line-height: 0; color: var(--white);
+    opacity: 0; pointer-events: none; z-index: 1;
   }
-  .wordmark .logo { height: auto; width: clamp(200px, 40vw, 580px); }
+  .wordmark .logo { height: auto; width: clamp(220px, 54vw, 780px); }
   .status-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 10px var(--signal); animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; box-shadow: 0 0 2px var(--signal); } }
 
@@ -125,16 +118,24 @@
   }
   .stmt.lit p { color: var(--white); }
 
-  /* ---------- THE ATHLETE (photos) ---------- */
-  .athlete-head { padding-block: clamp(100px, 14vw, 200px) clamp(40px, 6vw, 80px); display: grid; justify-items: center; text-align: center; }
-  .athlete-head h2 { margin: 16px 0 0; font-weight: 300; font-size: clamp(28px, 4.4vw, 64px); line-height: 1.08; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
-  .athlete-gallery { padding-inline: var(--gutter); display: grid; gap: clamp(28px, 4vw, 56px); }
-  .shot { margin: 0; display: grid; gap: 14px; }
-  .shot img { display: block; width: 100%; height: auto; background: var(--graphite); filter: grayscale(1) brightness(.8) contrast(1.1); transition: filter 1.2s var(--ease); }
-  .shot:hover img { filter: grayscale(1) brightness(1) contrast(1.1); }
-  .shot figcaption { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
-  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); align-items: start; }
-  .strip .shot:nth-child(even) { margin-top: clamp(28px, 6vw, 88px); }
+  /* ---------- THE ATHLETE (photos): full-bleed, gapless, big uppercase type ---------- */
+  .athlete { margin-top: clamp(100px, 14vw, 200px); }
+  .feature { position: relative; margin: 0; overflow: hidden; background: var(--graphite); }
+  .feature img { display: block; width: 100%; height: auto; min-height: 62svh; object-fit: cover; object-position: 68% 50%;
+    filter: grayscale(1) contrast(1.18) brightness(.8); transform: scale(var(--s, 1.05)); transform-origin: 60% 70%; will-change: transform; }
+  .feature::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(6,7,8,.35) 0%, rgba(6,7,8,0) 30%, rgba(6,7,8,.9) 100%); }
+  .feature-copy { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: clamp(22px, 3.5vw, 52px); display: grid; gap: 16px; }
+  .bold { margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: -.045em; line-height: .84;
+    font-size: clamp(40px, 8.2vw, 140px); color: var(--white); }
+  .feature-copy .mono { color: var(--white); text-shadow: 0 0 14px rgba(0,0,0,.65); }
+  .mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile { position: relative; margin: 0; overflow: hidden; aspect-ratio: 799 / 1050; background: var(--graphite); }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(1) contrast(1.18) brightness(.72); transition: transform 1.4s var(--ease), filter 1.4s var(--ease); }
+  .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 60%, rgba(6,7,8,.8) 100%); }
+  .tile:hover img { transform: scale(1.06); filter: grayscale(1) contrast(1.18) brightness(.95); }
+  .tile figcaption { position: absolute; z-index: 2; left: clamp(14px, 1.6vw, 24px); bottom: clamp(14px, 1.6vw, 22px); color: var(--white); }
 
   /* ---------- READOUT ---------- */
   .readout { padding-block: clamp(120px, 16vw, 240px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(40px, 8vw, 140px); }
@@ -234,8 +235,7 @@
   @media (max-width: 760px) {
     .stmt { grid-template-columns: 1fr; gap: 12px; }
     .readout, .access, .about, .build { grid-template-columns: 1fr; }
-    .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .strip .shot:nth-child(even) { margin-top: 28px; }
+    .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .facts { grid-template-columns: 1fr; }
     .about .row { grid-template-columns: 1fr; gap: 6px; }
     .about .row .desc { text-align: left; }
@@ -251,21 +251,20 @@
 <div class="grain-box" aria-hidden="true"><div class="grain" id="grain"></div></div>
 
 <header class="hero" id="top">
-  <div class="hero-photo" id="heroPhoto" aria-hidden="true"></div>
-  <canvas id="drop" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="hero-photo" id="heroPhoto" aria-hidden="true"></div>
+    <canvas id="drop" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
 
-  <div class="topbar">
-    <span class="brand"><span class="logo" role="img" aria-label="EMVICTO"></span></span>
-    <a class="toplink mono" href="#access">Request access</a>
-  </div>
+    <div class="topbar">
+      <span class="brand"><span class="logo" role="img" aria-label="EMVICTO"></span></span>
+      <a class="toplink mono" href="#access">Request access</a>
+    </div>
 
-  <div class="hero-mid" aria-hidden="true"></div>
-
-  <div class="hero-foot">
-    <h1 class="wordmark"><span class="logo" role="img" aria-label="EMVICTO"></span></h1>
+    <h1 class="wordmark" id="wordmark"><span class="logo" role="img" aria-label="EMVICTO"></span></h1>
   </div>
 </header>
+<noscript><style>.hero{height:100svh!important}.wordmark,.brand{opacity:1!important}</style></noscript>
 
 <main>
   <section class="statements wrap" aria-label="Statements">
@@ -289,19 +288,20 @@
     </div>
   </section>
 
-  <div class="athlete-head wrap"><span class="mono">The athlete</span><h2>Built by someone who races.</h2></div>
-  <section class="athlete-gallery" aria-label="The athlete">
-    <figure class="shot banner"><img src="photos/athlete-banner.jpg" width="1200" height="514" loading="lazy" alt="EMVICTO athlete cycling along the waterfront road at Ironman 70.3 Goa, a cable-stayed bridge behind">
-      <figcaption class="mono"><span>EMVICTO athlete</span><span>Ironman 70.3 Goa</span></figcaption></figure>
-    <div class="strip">
-      <figure class="shot"><img src="photos/athlete-transition.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete moving through the transition area, bikes racked behind">
-        <figcaption class="mono"><span>Transition</span><span>Goa</span></figcaption></figure>
-      <figure class="shot"><img src="photos/athlete-bike.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete riding, close up, hands on the bars">
-        <figcaption class="mono"><span>Bike</span><span>Goa</span></figcaption></figure>
-      <figure class="shot"><img src="photos/athlete-run-1.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete running on the course, hand on head">
-        <figcaption class="mono"><span>Run</span><span>Goa</span></figcaption></figure>
-      <figure class="shot"><img src="photos/athlete-run-2.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete running along a tree-lined path">
-        <figcaption class="mono"><span>Run</span><span>Goa</span></figcaption></figure>
+  <section class="athlete" aria-label="The athlete">
+    <figure class="feature">
+      <img id="featImg" src="photos/athlete-banner.jpg" width="1200" height="514" loading="lazy" alt="EMVICTO athlete cycling along the waterfront road at Ironman 70.3 Goa, a cable-stayed bridge behind">
+      <figcaption class="feature-copy">
+        <span class="mono">The athlete</span>
+        <h2 class="bold">Same race.<br>Different<br>sweat.</h2>
+        <span class="mono">EMVICTO athlete &middot; Ironman 70.3 Goa</span>
+      </figcaption>
+    </figure>
+    <div class="mosaic">
+      <figure class="tile"><img src="photos/athlete-transition.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete moving through the transition area, bikes racked behind"><figcaption class="mono">Transition</figcaption></figure>
+      <figure class="tile"><img src="photos/athlete-bike.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete riding, close up, hands on the bars"><figcaption class="mono">Bike</figcaption></figure>
+      <figure class="tile"><img src="photos/athlete-run-1.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete running on the course, hand on head"><figcaption class="mono">Run</figcaption></figure>
+      <figure class="tile"><img src="photos/athlete-run-2.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete running along a tree-lined path"><figcaption class="mono">Run</figcaption></figure>
     </div>
   </section>
 
@@ -425,49 +425,148 @@
   gx.putImageData(im, 0, 0);
   document.getElementById("grain").style.backgroundImage = `url(${g.toDataURL()})`;
 
-  /* ---- Point-cloud droplet with a slow scan line ---- */
+  /* ---- Scroll-driven droplet: it falls, splashes on an invisible floor, and the splash becomes the wordmark ---- */
+  const hero = document.getElementById("top"), wm = document.getElementById("wordmark"),
+        wmLogo = wm.querySelector(".logo"), brandEl = document.querySelector(".brand");
   const cv = document.getElementById("drop"), cx = cv.getContext("2d");
-  const N = 2600, pts = [];
+  const N = 4600, TS = 3.2, G_K = 8, P_LAST = .34, CONV = .2, ROT_FIX = .6, TILT_FIX = -.18;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const pts = [];
   for (let i = 0; i < N; i++) {
     // teardrop surface: tip at top, round base
-    const u = Math.acos(1 - 2 * Math.random());            // 0..PI, area-ish uniform
-    const v = Math.random() * Math.PI * 2;
-    const r = Math.sin(u) * (1 - Math.cos(u)) * 0.5;       // 0..~0.65
+    const u = Math.acos(1 - 2 * Math.random()), v = Math.random() * Math.PI * 2;
+    const r = Math.sin(u) * (1 - Math.cos(u)) * 0.5;
     pts.push({ x: r * Math.cos(v), y: -Math.cos(u), z: r * Math.sin(v), s: Math.random() });
   }
-  let W = 0, H = 0, dpr = 1, mx = 0, my = 0, tx = 0, ty = 0, visible = true;
+  const F32 = n => new Float32Array(n);
+  const cSX = F32(N), cSY = F32(N), launchP = F32(N), vx = F32(N), vy0 = F32(N), pad = F32(N),
+        conv0 = F32(N), TX = F32(N), TY = F32(N), rnd = F32(N), rnd2 = F32(N);
+  for (let i = 0; i < N; i++) { rnd[i] = Math.random(); rnd2[i] = Math.random(); }
+  let W = 0, H = 0, dpr = 1, size = 0, cxp = 0, cyp = 0, floorY = 0, A = 1, G = 1,
+      mxS = 0, myS = 0, mxT = 0, myT = 0, visible = true, pS = 0, lastT = 0, logoImg = null;
+
+  // The wordmark's own pixels become the splash's destination.
+  (function loadLogo() {
+    const m = getComputedStyle(brandEl.querySelector(".logo"));
+    const mm = /url\(["']?(.*?)["']?\)/.exec(m.webkitMaskImage || m.maskImage || "");
+    if (!mm) return;
+    const im = new Image(); im.onload = () => { logoImg = im; buildTargets(); }; im.src = mm[1];
+  })();
+
+  function buildTargets() {
+    if (!W) return;
+    const lr = wmLogo.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+    const w = Math.max(1, Math.round(lr.width)), h = Math.max(1, Math.round(lr.height));
+    const ox = lr.left - cr.left, oy = lr.top - cr.top;
+    let list = [], ok = false;
+    if (logoImg) {
+      try {
+        const oc = document.createElement("canvas"); oc.width = w; oc.height = h;
+        const o = oc.getContext("2d"); o.drawImage(logoImg, 0, 0, w, h);
+        const d = o.getImageData(0, 0, w, h).data;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 110) list.push(x, y);
+        ok = list.length > 0;
+      } catch (e) { ok = false; }
+    }
+    const cnt = list.length / 2, tX = F32(N), tY = F32(N);
+    for (let j = 0; j < N; j++) {
+      if (ok) { const k = (Math.random() * cnt) | 0; tX[j] = ox + list[2 * k] + Math.random(); tY[j] = oy + list[2 * k + 1] + Math.random(); }
+      else { tX[j] = cxp + (Math.random() - .5) * w; tY[j] = H * .5 + (Math.random() - .5) * h; }
+    }
+    // pair left-to-right so each side of the splash builds the matching side of the wordmark
+    const idx = [...Array(N).keys()];
+    const po = idx.slice().sort((a, b) => (cSX[a] + (rnd[a] - .5) * size * .18) - (cSX[b] + (rnd[b] - .5) * size * .18));
+    const to = idx.slice().sort((a, b) => tX[a] - tX[b]);
+    for (let k = 0; k < N; k++) { TX[po[k]] = tX[to[k]]; TY[po[k]] = tY[to[k]]; }
+  }
+
   function resize() {
     const b = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
     W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  addEventListener("pointermove", e => { tx = (e.clientX / innerWidth - .5); ty = (e.clientY / innerHeight - .5); }, { passive: true });
-  function draw(t) {
-    cx.clearRect(0, 0, W, H);
-    mx += (tx - mx) * .04; my += (ty - my) * .04;
-    const size = Math.min(W * .45, H * .40);
-    const cxp = W / 2, cyp = H * .44;
-    const rot = t * 0.00012 + mx * .8, tilt = -.18 + my * .3;
-    const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
-    const breathe = 1 + Math.sin(t * .0008) * .012;
-    const scan = ((t * 0.00009) % 1.4) * 2.4 - 1.2;         // sweeps y from -1.2 to 2.16
-    for (const p of pts) {
-      let x = p.x * cr - p.z * sr, z = p.x * sr + p.z * cr, y = p.y;
+    size = Math.min(W * .45, H * .36); cxp = W / 2; cyp = H * .38; floorY = H * .9; G = H * G_K;
+    // rigid projection of the droplet: this fixes when each point reaches the floor
+    const cr = Math.cos(ROT_FIX), sr = Math.sin(ROT_FIX), ct = Math.cos(TILT_FIX), st = Math.sin(TILT_FIX);
+    let maxD = 1;
+    for (let i = 0; i < N; i++) {
+      const q = pts[i]; const x = q.x * cr - q.z * sr; let z = q.x * sr + q.z * cr, y = q.y;
       const y2 = y * ct - z * st; z = y * st + z * ct; y = y2;
       const persp = 2.6 / (2.6 + z);
-      const px = cxp + x * size * persp * breathe, py = cyp + y * size * persp * breathe;
-      const depth = (1 - (z + .7) / 1.4);                   // front brighter
-      const near = Math.max(0, 1 - Math.abs(p.y - scan) * 9);
-      const a = Math.max(.08, .18 + depth * .5) + near * .55;
-      const rad = (.55 + depth * .6 + near * .4) * persp;
-      cx.fillStyle = near > .05 ? `rgba(169,196,216,${Math.min(1, a)})` : `rgba(199,204,210,${a})`;
-      cx.fillRect(px - rad / 2, py - rad / 2, rad, rad);
+      cSX[i] = cxp + x * size * persp; cSY[i] = cyp + y * size * persp;
+      maxD = Math.max(maxD, floorY - cSY[i]);
+    }
+    A = maxD / (P_LAST * P_LAST);
+    for (let i = 0; i < N; i++) {
+      launchP[i] = Math.sqrt(Math.max(0, floorY - cSY[i]) / A);
+      const dx = (cSX[i] - cxp) / (size * .7);
+      vx[i] = dx * size * 1.3 * (.45 + rnd[i]) + (rnd2[i] - .5) * size * .5;
+      const h = H * (.10 + .34 * rnd2[i] * (.4 + .6 * (1 - Math.min(1, Math.abs(dx)))));
+      vy0[i] = Math.sqrt(2 * G * h);
+      pad[i] = rnd[i] * 12;
+      conv0[i] = launchP[i] + .05 + .07 * rnd2[i];
+    }
+    buildTargets();
+  }
+  addEventListener("pointermove", e => { mxT = (e.clientX / innerWidth - .5); myT = (e.clientY / innerHeight - .5); }, { passive: true });
+
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (t - lastT) / 1000 || .016); lastT = t;
+    const span = hero.offsetHeight - innerHeight;
+    const raw = reduce ? 1 : (span > 0 ? clamp(-hero.getBoundingClientRect().top / span, 0, 1) : 1);
+    pS += (raw - pS) * (1 - Math.exp(-dt * 10));
+    if (Math.abs(raw - pS) < .0004) pS = raw;
+    const p = pS, fade = sstep(.70, .78, p);
+    wm.style.opacity = fade.toFixed(3);
+    brandEl.style.opacity = sstep(.8, .9, p).toFixed(3);
+    if (!visible) return;
+    cx.clearRect(0, 0, W, H);
+    if (fade >= 1) return;
+    mxS += (mxT - mxS) * .04; myS += (myT - myS) * .04;
+    const k = sstep(0, .03, p), keep = 1 - fade;
+    const rot = (t * .00012 + mxS * .8) * (1 - k) + ROT_FIX * k, tilt = (-.18 + myS * .3) * (1 - k) + TILT_FIX * k;
+    const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+    const breathe = 1 + Math.sin(t * .0008) * .012 * (1 - k);
+    const F = A * p * p, vF = 2 * A * p;
+    const scan = ((t * .00009) % 1.4) * 2.4 - 1.2;
+    for (let i = 0; i < N; i++) {
+      if (p < launchP[i]) {
+        // still part of the falling droplet
+        const q = pts[i];
+        const x = q.x * cr - q.z * sr; let z = q.x * sr + q.z * cr, y = q.y;
+        const y2 = y * ct - z * st; z = y * st + z * ct; y = y2;
+        const persp = 2.6 / (2.6 + z);
+        const px = cxp + x * size * persp * breathe, py = cyp + y * size * persp * breathe + F;
+        const depth = 1 - (z + .7) / 1.4;
+        const near = Math.max(0, 1 - Math.abs(q.y - scan) * 9) * (1 - k);
+        const a = (Math.max(.08, .18 + depth * .5) + near * .55) * .8 * keep;
+        const rad = (.55 + depth * .6 + near * .4) * persp;
+        cx.fillStyle = near > .05 ? `rgba(169,196,216,${Math.min(1, a)})` : `rgba(199,204,210,${a})`;
+        const streak = Math.min(vF * .011 * (.25 + q.s * .75), 150);
+        if (streak > 1) cx.fillRect(px - rad / 2, py - streak, rad, rad + streak);
+        else cx.fillRect(px - rad / 2, py - rad / 2, rad, rad);
+      } else {
+        // splashed: ballistic arc off the floor, then drawn into its place in the wordmark
+        const s = (p - launchP[i]) * TS;
+        const bx = cSX[i] + vx[i] * s;
+        let by = floorY - vy0[i] * s + .5 * G * s * s;
+        const lim = floorY + pad[i], air = by < lim;
+        if (!air) by = lim;
+        let e = (p - conv0[i]) / CONV; e = e <= 0 ? 0 : e >= 1 ? 1 : e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
+        const px = bx + (TX[i] - bx) * e, py = by + (TY[i] - by) * e;
+        const a = (.5 + .4 * rnd[i]) * keep, rad = .9 + rnd[i] * .8;
+        cx.fillStyle = `rgba(214,219,225,${a})`;
+        const len = air && e < .95 ? Math.min(Math.abs(-vy0[i] + G * s) * .012 * (1 - e), 22) : 0;
+        if (len > 1.5) cx.fillRect(px - rad / 2, py - rad / 2, rad, rad + len);
+        else cx.fillRect(px - rad / 2, py - rad / 2, rad, rad);
+      }
     }
   }
-  function loop(t) { if (visible) draw(t); requestAnimationFrame(loop); }
   resize();
   addEventListener("resize", () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
-  if (reduce) draw(4000); else requestAnimationFrame(loop);
+  if (reduce) { hero.style.setProperty("--runway", "100svh"); pS = 1; resize(); }
+  requestAnimationFrame(frame);
 
   /* ---- Scroll: statements brighten, COMING SOON widens ---- */
   const stmts = [...document.querySelectorAll(".stmt")];
@@ -476,6 +575,8 @@
     const mid = innerHeight * .6;
     for (const s of stmts) s.classList.toggle("lit", s.getBoundingClientRect().top < mid);
     if (!reduce) {
+      const fi = document.getElementById("featImg"), fr = fi.parentElement.getBoundingClientRect();
+      fi.style.setProperty("--s", (1.05 - .05 * clamp((innerHeight - fr.top) / (innerHeight + fr.height), 0, 1)).toFixed(4));
       const r = soon.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, 1 - (r.top + r.height / 2) / innerHeight));
       soonH.style.setProperty("--spread", (.02 + p * .16).toFixed(3) + "em");
