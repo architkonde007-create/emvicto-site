@@ -98,6 +98,13 @@
   .mono .logo { height: .85em; vertical-align: -.02em; }
   .toplink { color: var(--dim); text-decoration: none; transition: color .4s var(--ease); }
   .toplink:hover { color: var(--white); }
+  .minibar { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+    padding: 16px var(--gutter); background: rgba(6,7,8,.55); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    opacity: 0; transform: translateY(-100%); pointer-events: none; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .minibar.on { opacity: 1; transform: none; pointer-events: auto; }
+  .minibar .logo { height: 11px; }
+  .brand-mini { color: var(--white); display: flex; }
 
   .wordmark {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -266,6 +273,10 @@
     <h1 class="wordmark" id="wordmark"><span class="logo" role="img" aria-label="EMVICTO"></span></h1>
   </div>
 </header>
+<nav class="minibar" id="minibar" aria-label="Site">
+  <a class="brand-mini" href="#top" aria-label="EMVICTO, back to top"><span class="logo" role="img" aria-label="EMVICTO"></span></a>
+  <a class="toplink mono" href="#access">Request access</a>
+</nav>
 <noscript><style>.hero{height:100svh!important}.wordmark,.brand{opacity:1!important}</style></noscript>
 
 <main>
@@ -504,7 +515,6 @@
     if (Math.abs(raw - pS) < .0004) pS = raw;
     const p = pS, fade = sstep(.70, .78, p);
     wm.style.opacity = fade.toFixed(3);
-    brandEl.style.opacity = sstep(.8, .9, p).toFixed(3);
     if (!visible) return;
     cx.clearRect(0, 0, W, H);
     if (fade >= 1) return;
@@ -567,7 +577,9 @@
   /* ---- Scroll: statements brighten, COMING SOON widens ---- */
   const stmts = [...document.querySelectorAll(".stmt")];
   const soon = document.getElementById("soon"), soonH = soon.querySelector("h2");
+  const minibar = document.getElementById("minibar"), wmEl = document.getElementById("wordmark");
   function onScroll() {
+    minibar.classList.toggle("on", wmEl.getBoundingClientRect().bottom < 0);
     const mid = innerHeight * .6;
     for (const s of stmts) s.classList.toggle("lit", s.getBoundingClientRect().top < mid);
     if (!reduce) {
