@@ -11,7 +11,7 @@ A single-page "coming soon" teaser for EMVICTO, a wearable for endurance athlete
 - Dark, restrained, "tech product" look. Palette tokens live in `:root`. There's no bright accent. `--signal` is used only in tiny touches.
 - Fonts: Geist and Geist Mono from Google Fonts.
 - Hero: a scroll-driven canvas sequence inside a tall sticky runway (`.hero` height = `--runway`). At the top it is the droplet alone (no logo). Scrolling makes it fall (crisp points, never streaks or blur; it keeps spinning, stretches slightly and has a glossy highlight), hit an invisible floor, splash ONCE, and each splash particle makes a single arc straight into place to assemble the EMVICTO wordmark (targets are sampled from the logo mask), then crossfade to the real DOM wordmark; the rest of the page scrolls in after. Phases are fractions of scroll progress `p` in `frame()` (fall ends ~.34, assemble ~.62, crossfade .70-.78). Reduced-motion users get the finished state.
-- Section order: hero, statements, about (LIMITLESS + how it works), blurred readout, the science (cited), build status, COMING SOON, early-access form, footer.
+- Section order: hero, statements, about (LIMITLESS + how it works), blurred readout, the science (cited), COMING SOON, early-access form, footer.
 - Naming: EMVICTO is the company; LIMITLESS is the product.
 - Science claims: only use figures verified against the original paper, and cite them in the `.refs` list. The Instagram plan's "500 mL/h vs >2 L/h" line is NOT yet verified, so don't use it. Note: reference #24 in the Desktop evidence review is mis-attributed (the paper is Lara et al. 2016, not Martínez-Cabrera).
 - Don't state where the device is worn; placement is undecided. No PCB photos on the site.

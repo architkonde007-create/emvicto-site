@@ -179,14 +179,6 @@
   .refs li:target { color: var(--white); }
   .evidence .note { margin-top: 28px; }
 
-  /* ---------- BUILD STATUS ---------- */
-  .build { padding-block: clamp(120px, 16vw, 240px) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(40px, 8vw, 140px); }
-  .build h2 { margin: 16px 0 20px; font-weight: 300; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.1; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
-  .build p { margin: 0; max-width: 38ch; color: var(--dim); }
-  .stage { font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
-  .stage.on { color: var(--signal); }
-  .stage.done { color: var(--silver); }
-
   /* ---------- COMING SOON ---------- */
   .soon { padding-block: clamp(120px, 16vw, 240px); text-align: center; position: relative; overflow: hidden; }
   .soon h2 {
@@ -239,7 +231,7 @@
 
   @media (max-width: 760px) {
     .stmt { grid-template-columns: 1fr; gap: 12px; }
-    .readout, .access, .about, .build { grid-template-columns: 1fr; }
+    .readout, .access, .about { grid-template-columns: 1fr; }
     .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tile.run { grid-column: 1 / -1; aspect-ratio: 1598 / 1050; }
     .tile.run .r1, .tile.run .r2 { object-position: 50% 50%; }
@@ -359,21 +351,6 @@
       <li id="ref-4"><span>Exercise-associated hyponatremia: updated guidelines from the Wilderness Medical Society, summarised in <i>American Family Physician</i>, 2021. <a href="https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html" target="_blank" rel="noopener">Summary</a></span></li>
     </ol>
     <p class="mono note">Educational summary of published research. Not medical advice.</p>
-  </section>
-
-  <section class="build wrap" id="build" aria-label="Build status">
-    <div>
-      <span class="mono">Build status</span>
-      <h2>Being built, in the open.</h2>
-      <p>LIMITLESS is in development. Here is where it stands.</p>
-    </div>
-    <div class="rows" role="list">
-      <div class="row" role="listitem"><span class="label">Research</span><span class="stage done">Done</span></div>
-      <div class="row" role="listitem"><span class="label">Hardware design</span><span class="stage on">In progress</span></div>
-      <div class="row" role="listitem"><span class="label">First circuit boards</span><span class="stage on">Being made</span></div>
-      <div class="row" role="listitem"><span class="label">Prototype testing</span><span class="stage">Next</span></div>
-      <div class="row" role="listitem"><span class="label">Early testers</span><span class="stage">After testing</span></div>
-    </div>
   </section>
 
   <section class="soon wrap" id="soon" aria-label="Coming soon">
