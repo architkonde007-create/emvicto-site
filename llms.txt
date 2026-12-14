@@ -5,6 +5,7 @@
 - Company: EMVICTO
 - Product: LIMITLESS (by EMVICTO)
 - Website: https://emvicto.com/
+- Instagram: https://www.instagram.com/emvicto.co/ (@emvicto.co)
 - Who it is for: endurance athletes, including runners, cyclists, triathletes and swimmers
 - What it measures: sweat rate, sweat sodium concentration, sodium loss, fluid loss, and the next intake
 - Status: in development; early access sign-ups are open at https://emvicto.com/#access

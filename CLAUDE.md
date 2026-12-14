@@ -29,7 +29,7 @@ A single-page "coming soon" teaser for EMVICTO, a wearable for endurance athlete
 - Nike-style: full-bleed, gapless, big bold uppercase type, B&W + grain. Photos live in `photos/` (Archit's purchased Ironman 70.3 Goa shots, photographer logo cropped out with his OK). Never repeat near-duplicate photos. Only the first caption says Goa. No name or founder bio; revisit when more athletes exist.
 
 ## SEO / AEO / GEO (Dec 2026)
-- `<head>`: descriptive `<title>`, canonical `https://emvicto.com/`, OG/Twitter tags, and an Organization + WebSite + WebPage JSON-LD graph (`alternateName` "Emvicto"). Add `sameAs` links (Instagram, LinkedIn, etc.) to the Organization once Archit confirms the handles; never guess them.
+- `<head>`: descriptive `<title>`, canonical `https://emvicto.com/`, OG/Twitter tags, and an Organization + WebSite + WebPage JSON-LD graph (`alternateName` "Emvicto"). `sameAs` has Instagram `https://www.instagram.com/emvicto.co/` (confirmed by Archit); add other profiles only once he confirms them.
 - The h1 has visually hidden text "EMVICTO" (`.sr-only`) so crawlers read the brand; the visible logo is `aria-hidden`.
 - `robots.txt` (allows all, blocks `/preview.html`, points to the sitemap), `sitemap.xml` (homepage only; bump `<lastmod>` on real content changes), `llms.txt` (plain facts + cited science for AI assistants; keep it in sync with the site and the content rules above).
 - IndexNow key file: `03da61df9d32e95f7280359f64ca487e.txt` at the root. After meaningful changes, POST the changed URLs to `https://api.indexnow.org/indexnow` with that key (notifies Bing, which feeds ChatGPT search and Copilot).
