@@ -128,12 +128,13 @@
   /* ---------- THE ATHLETE (photos) ---------- */
   .athlete-head { padding-block: clamp(100px, 14vw, 200px) clamp(40px, 6vw, 80px); display: grid; justify-items: center; text-align: center; }
   .athlete-head h2 { margin: 16px 0 0; font-weight: 300; font-size: clamp(28px, 4.4vw, 64px); line-height: 1.08; letter-spacing: -.02em; color: var(--white); text-wrap: balance; }
-  .field-photos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: clamp(12px, 2vw, 28px); padding-inline: var(--gutter); align-items: end; }
+  .athlete-gallery { padding-inline: var(--gutter); display: grid; gap: clamp(28px, 4vw, 56px); }
   .shot { margin: 0; display: grid; gap: 14px; }
   .shot img { display: block; width: 100%; height: auto; background: var(--graphite); filter: grayscale(1) brightness(.8) contrast(1.1); transition: filter 1.2s var(--ease); }
   .shot:hover img { filter: grayscale(1) brightness(1) contrast(1.1); }
   .shot figcaption { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
-  .credit { padding-block: clamp(36px, 5vw, 64px) 0; text-align: center; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); align-items: start; }
+  .strip .shot:nth-child(even) { margin-top: clamp(28px, 6vw, 88px); }
 
   /* ---------- READOUT ---------- */
   .readout { padding-block: clamp(120px, 16vw, 240px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(40px, 8vw, 140px); }
@@ -232,7 +233,9 @@
 
   @media (max-width: 760px) {
     .stmt { grid-template-columns: 1fr; gap: 12px; }
-    .readout, .access, .about, .build, .field-photos { grid-template-columns: 1fr; }
+    .readout, .access, .about, .build { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .strip .shot:nth-child(even) { margin-top: 28px; }
     .facts { grid-template-columns: 1fr; }
     .about .row { grid-template-columns: 1fr; gap: 6px; }
     .about .row .desc { text-align: left; }
@@ -287,15 +290,20 @@
   </section>
 
   <div class="athlete-head wrap"><span class="mono">The athlete</span><h2>Built by someone who races.</h2></div>
-  <section class="field-photos" aria-label="The athlete">
-    <figure class="shot wide"><img src="photos/athlete-bike.jpg" width="1200" height="799" loading="lazy" alt="EMVICTO athlete cycling along the waterfront at Ironman 70.3 Goa">
+  <section class="athlete-gallery" aria-label="The athlete">
+    <figure class="shot banner"><img src="photos/athlete-banner.jpg" width="1200" height="514" loading="lazy" alt="EMVICTO athlete cycling along the waterfront road at Ironman 70.3 Goa, a cable-stayed bridge behind">
       <figcaption class="mono"><span>EMVICTO athlete</span><span>Ironman 70.3 Goa</span></figcaption></figure>
-    <figure class="shot a"><img src="photos/athlete-transition.jpg" width="799" height="1200" loading="lazy" alt="EMVICTO athlete in the transition area with bikes racked behind">
-      <figcaption class="mono"><span>Transition</span><span>Goa</span></figcaption></figure>
-    <figure class="shot b"><img src="photos/athlete-run.jpg" width="799" height="1200" loading="lazy" alt="EMVICTO athlete running on the course, hand on head">
-      <figcaption class="mono"><span>Run</span><span>Goa</span></figcaption></figure>
+    <div class="strip">
+      <figure class="shot"><img src="photos/athlete-transition.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete moving through the transition area, bikes racked behind">
+        <figcaption class="mono"><span>Transition</span><span>Goa</span></figcaption></figure>
+      <figure class="shot"><img src="photos/athlete-bike.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete riding, close up, hands on the bars">
+        <figcaption class="mono"><span>Bike</span><span>Goa</span></figcaption></figure>
+      <figure class="shot"><img src="photos/athlete-run-1.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete running on the course, hand on head">
+        <figcaption class="mono"><span>Run</span><span>Goa</span></figcaption></figure>
+      <figure class="shot"><img src="photos/athlete-run-2.jpg" width="799" height="1050" loading="lazy" alt="EMVICTO athlete running along a tree-lined path">
+        <figcaption class="mono"><span>Run</span><span>Goa</span></figcaption></figure>
+    </div>
   </section>
-  <p class="credit mono">Race photos: Sportograf.com</p>
 
   <section class="readout wrap" aria-label="Readout">
     <div>
