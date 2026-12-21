@@ -6,7 +6,7 @@
 <title>EMVICTO | LIMITLESS sweat &amp; sodium wearable for athletes</title>
 <meta name="description" content="LIMITLESS by EMVICTO: a wearable that measures sweat rate and sodium loss live, so endurance athletes know what they're losing. Early access open.">
 <meta name="google-site-verification" content="xPE07B8YeQkEaYGkBo-OJhHLle7dFnhXVEu0OLneoJc" />
-<meta name="theme-color" content="#060708">
+<meta name="theme-color" content="#060708" id="themeColor">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="EMVICTO | LIMITLESS sweat &amp; sodium wearable for athletes">
 <meta property="og:site_name" content="EMVICTO">
@@ -118,6 +118,8 @@
     --silver: #C7CCD2;
     --white: #EEF1F4;
     --signal: #A9C4D8;          /* cold instrument light, used sparingly */
+    /* scroll-driven theme: JS blends these between dark and light (readout + science are light) */
+    --void-rgb: 6,7,8; --line-rgb: 255,255,255; --hud: 13,15,17; --hud-a: .38; --rb: .55;
     --f-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
     --f-mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
     --gutter: clamp(16px, 5vw, 72px);
@@ -156,7 +158,7 @@
     background: radial-gradient(60% 55% at 50% 45%, #111418 0%, var(--void) 70%);
     background-size: cover; background-position: center;
   }
-  .hero-photo[data-src] { background-image: linear-gradient(rgba(6,7,8,.72), rgba(6,7,8,.9)), var(--img); filter: grayscale(1); }
+  .hero-photo[data-src] { background-image: linear-gradient(rgba(var(--void-rgb),.72), rgba(var(--void-rgb),.9)), var(--img); filter: grayscale(1); }
   #drop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
   .vignette { position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(100% 70% at 50% 45%, transparent 40%, var(--void) 100%); }
@@ -175,8 +177,8 @@
   .toplink { color: var(--dim); text-decoration: none; transition: color .4s var(--ease); }
   .toplink:hover { color: var(--white); }
   .minibar { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
-    padding: 16px var(--gutter); background: rgba(6,7,8,.82); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1);
-    border-bottom: 1px solid rgba(255,255,255,.06);
+    padding: 16px var(--gutter); background: rgba(var(--void-rgb),.55); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1);
+    border-bottom: 1px solid rgba(var(--line-rgb),.06);
     opacity: 0; transform: translateY(-100%); pointer-events: none; transition: opacity .5s var(--ease), transform .5s var(--ease); }
   .minibar.on { opacity: 1; transform: none; pointer-events: auto; }
   .minibar .logo { height: 11px; }
@@ -218,15 +220,15 @@
   .readout .hud { justify-self: end; width: min(100%, 470px); }
   .readout > div > p { color: var(--silver); }
   .readout-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%;
-    filter: grayscale(1) contrast(1.2) brightness(.55); }
+    filter: grayscale(1) contrast(1.15) brightness(var(--rb)); }
   .readout::before { content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(90deg, rgba(6,7,8,.88) 0%, rgba(6,7,8,.4) 50%, rgba(6,7,8,.55) 100%),
-                linear-gradient(180deg, var(--void) 0%, rgba(6,7,8,0) 20%, rgba(6,7,8,0) 80%, var(--void) 100%); }
-  .hud { background: rgba(13,15,17,.38); -webkit-backdrop-filter: blur(20px) saturate(1.1); backdrop-filter: blur(20px) saturate(1.1);
-    border: 1px solid rgba(255,255,255,.09); border-radius: 22px; padding: 6px clamp(18px, 2.4vw, 32px) 22px; }
+    background: linear-gradient(90deg, rgba(var(--void-rgb),.88) 0%, rgba(var(--void-rgb),.4) 50%, rgba(var(--void-rgb),.55) 100%),
+                linear-gradient(180deg, var(--void) 0%, rgba(var(--void-rgb),0) 20%, rgba(var(--void-rgb),0) 80%, var(--void) 100%); }
+  .hud { background: rgba(var(--hud), var(--hud-a)); -webkit-backdrop-filter: blur(20px) saturate(1.1); backdrop-filter: blur(20px) saturate(1.1);
+    border: 1px solid rgba(var(--line-rgb),.09); border-radius: 22px; padding: 6px clamp(18px, 2.4vw, 32px) 22px; }
   .hud .rows { border-top: 0; }
   .hud .row:last-child { border-bottom-color: transparent; }
-  .hud .row { border-bottom-color: rgba(255,255,255,.08); }
+  .hud .row { border-bottom-color: rgba(var(--line-rgb),.08); }
 
   /* ---------- PIN: one photo stays put while the LIMITLESS lines change ---------- */
   .pin { position: relative; height: 420svh; margin-top: clamp(60px, 8vw, 120px); }
@@ -236,7 +238,7 @@
     filter: grayscale(1) contrast(1.15) brightness(1);
     -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 60%, transparent 100%); }
   .pin-stage::after { content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, var(--void) 0%, rgba(6,7,8,0) 16%, rgba(6,7,8,0) 45%, rgba(6,7,8,.78) 82%, var(--void) 100%); }
+    background: linear-gradient(180deg, var(--void) 0%, rgba(var(--void-rgb),0) 16%, rgba(var(--void-rgb),0) 45%, rgba(var(--void-rgb),.78) 82%, var(--void) 100%); }
   .pin-step { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 11svh; display: grid; justify-items: center; gap: 18px; text-align: center;
     opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); pointer-events: none; }
   .pin-step.on { opacity: 1; transform: none; }
@@ -272,16 +274,6 @@
     .more .facts { margin-top: 8px; border-top: 0; padding-top: 8px; }
     .more .refs { margin: 40px 0 24px; }
   }
-
-  /* ---------- HYBRID: the science reads like a lab report, on light paper ---------- */
-  .evidence {
-    --void: #F3F4F5; --graphite: #E8EAEC; --rule: #D9DCDF; --mute: #9AA0A7; --dim: #555B62;
-    --silver: #2B2F34; --white: #0A0B0D; --signal: #2F6690;
-    background: var(--void); color: var(--silver);
-    padding-block: clamp(110px, 13vw, 200px) clamp(90px, 10vw, 150px);
-  }
-  .evidence ::selection { background: #0A0B0D; color: #F3F4F5; }
-  @media (max-width: 760px) { .evidence { padding-block: 84px 64px; } }
 
   /* ---------- COMING SOON ---------- */
   .soon { padding-block: clamp(120px, 16vw, 240px); text-align: center; position: relative; overflow: hidden; }
@@ -715,5 +707,36 @@
 })();
 </script>
 
+<script>
+/* Apple-style scroll theme: the whole page eases from dark to light as the readout arrives,
+   stays light through the science, and eases back to dark before COMING SOON. No hard edges. */
+(() => {
+  const root = document.documentElement, meta = document.getElementById("themeColor");
+  const ro = document.querySelector(".readout"), soon = document.getElementById("soon");
+  const D = { void:[6,7,8], graphite:[13,15,17], rule:[26,29,33], mute:[78,84,92], dim:[125,132,141], silver:[199,204,210], white:[238,241,244], signal:[169,196,216], line:[255,255,255], hud:[13,15,17] };
+  const L = { void:[243,244,245], graphite:[232,234,236], rule:[217,220,223], mute:[154,160,167], dim:[94,100,107], silver:[43,47,52], white:[10,11,13], signal:[47,102,144], line:[10,11,13], hud:[255,255,255] };
+  const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  let last = -1;
+  function paint() {
+    const vh = innerHeight, a = ro.getBoundingClientRect().top, b = soon.getBoundingClientRect().top;
+    // lights come on as the readout rises into view (fully light once it fills the screen); back to dark as COMING SOON rises
+    const t = ss((vh * .7 - a) / (vh * .65)) * (1 - ss((vh * .9 - b) / (vh * .55)));
+    if (Math.abs(t - last) < .002) return; last = t;
+    for (const k of ["void","graphite","rule","mute","dim","silver","white","signal"]) root.style.setProperty("--" + k, `rgb(${mix(D[k], L[k], t)})`);
+    root.style.setProperty("--void-rgb", mix(D.void, L.void, t).join(","));
+    root.style.setProperty("--line-rgb", mix(D.line, L.line, t).join(","));
+    root.style.setProperty("--hud", mix(D.hud, L.hud, t).join(","));
+    root.style.setProperty("--hud-a", (.38 + .14 * t).toFixed(3));
+    root.style.setProperty("--rb", (.55 + .5 * t).toFixed(3));
+    root.style.colorScheme = t > .5 ? "light" : "dark";
+    meta.content = `rgb(${mix(D.void, L.void, t)})`;
+  }
+  let q = false;
+  addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; paint(); }); } }, { passive: true });
+  addEventListener("resize", paint);
+  paint();
+})();
+</script>
 </body>
 </html>
