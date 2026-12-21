@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /preview.html
 Disallow: /preview-light.html
+Disallow: /preview-hybrid.html
 
 Sitemap: https://emvicto.com/sitemap.xml
